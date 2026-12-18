@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+
+    <header class="top">
+      <div>
+        <h1>My Tasks</h1>
+        <p id="greeting"></p>
+      </div>
+      <div class="top-right">
+        <p id="clock"></p>
+        <button type="button" id="themeBtn" class="icon-btn" aria-label="Toggle dark theme">🌙</button>
+      </div>
+    </header>
+
+    <p id="quote" class="quote"></p>
+
+    <form id="addForm">
+      <input type="text" id="taskText" placeholder="Write a task..." autocomplete="off" aria-label="Task text">
+      <select id="priority" aria-label="Priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <input type="date" id="dueDate" aria-label="Due date">
+      <button type="submit">Add</button>
+    </form>
+
+    <div class="tools">
+      <input type="search" id="searchInput" placeholder="Search tasks..." aria-label="Search tasks">
+      <select id="sortSelect" aria-label="Sort tasks">
+        <option value="manual">Manual order</option>
+        <option value="date">Sort by date</option>
+        <option value="priority">Sort by priority</option>
+        <option value="name">Sort by name</option>
+      </select>
+    </div>
+
+    <div class="filters">
+      <button type="button" class="filter active" data-filter="all">All</button>
+      <button type="button" class="filter" data-filter="active">Active</button>
+      <button type="button" class="filter" data-filter="done">Completed</button>
+    </div>
+
+    <div class="progress" role="progressbar" aria-label="Completed tasks" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="bar"></div>
+    </div>
+    <p id="progressLabel">0% completed</p>
+
+    <ul id="taskList"></ul>
+
+    <footer class="bottom">
+      <span id="counter"></span>
+      <button type="button" id="clearDone">Clear completed</button>
+    </footer>
+
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

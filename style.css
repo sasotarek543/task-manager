@@ -1,0 +1,302 @@
+:root {
+  --bg: #eef2f7;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #d1d5db;
+  --track: #e5e7eb;
+  --main-color: #0d9488;
+  --danger: #dc2626;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #475569;
+  --track: #334155;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+.container {
+  background: var(--card);
+  width: 100%;
+  max-width: 600px;
+  margin: 40px 16px;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0 0 4px;
+}
+
+#greeting,
+#clock {
+  margin: 0;
+  color: var(--muted);
+}
+
+.top-right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.quote {
+  font-style: italic;
+  color: var(--muted);
+  margin: 12px 0 16px;
+}
+
+input,
+select {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--main-color);
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+#addForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#taskText {
+  flex: 1 1 200px;
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#searchInput {
+  flex: 1;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.filter {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.filter.active {
+  background: var(--main-color);
+  color: #fff;
+  border-color: var(--main-color);
+}
+
+.icon-btn {
+  padding: 6px 10px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.progress {
+  height: 10px;
+  background: var(--track);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#bar {
+  height: 100%;
+  width: 0;
+  background: var(--main-color);
+  transition: width 0.4s;
+}
+
+#progressLabel {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#taskList {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+}
+
+#taskList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-top: 8px;
+  background: var(--bg);
+  border-radius: 8px;
+  border-left: 5px solid var(--border);
+}
+
+#taskList li.priority-low {
+  border-left-color: #22c55e;
+}
+
+#taskList li.priority-medium {
+  border-left-color: #f59e0b;
+}
+
+#taskList li.priority-high {
+  border-left-color: #ef4444;
+}
+
+#taskList li.overdue {
+  background: rgba(220, 38, 38, 0.12);
+}
+
+#taskList li.dragging {
+  opacity: 0.4;
+}
+
+#taskList li[draggable="true"] {
+  cursor: grab;
+}
+
+#taskList li.empty {
+  justify-content: center;
+  color: var(--muted);
+  border-left-color: transparent;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.task-text {
+  cursor: pointer;
+  word-break: break-word;
+}
+
+.done .task-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.overdue .meta {
+  color: var(--danger);
+  font-weight: bold;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 6px;
+  border: 1px solid var(--main-color);
+  border-radius: 6px;
+}
+
+.edit,
+.delete {
+  padding: 4px 10px;
+}
+
+.edit {
+  background: #6366f1;
+}
+
+.delete {
+  background: var(--danger);
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    margin: 16px 8px;
+    padding: 16px;
+  }
+
+  button {
+    padding: 12px 16px;
+  }
+
+  .edit,
+  .delete {
+    padding: 8px 12px;
+  }
+
+  .tools {
+    flex-direction: column;
+  }
+
+  .top {
+    flex-direction: column;
+  }
+
+  .top-right {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
